@@ -1,0 +1,21 @@
+name: gold-signal
+
+on:
+  schedule:
+    - cron: "5 * * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas
+      - name: Run bot
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python gold_bot.py ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}
