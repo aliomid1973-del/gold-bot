@@ -2,7 +2,7 @@ name: gold-signal
 
 on:
   schedule:
-    - cron: "5 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -18,4 +18,4 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python multi_bot.py ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}
+        run: python pro_bot.py ${{ github.event_name == 'workflow_dispatch' && '--test' || '' }}
